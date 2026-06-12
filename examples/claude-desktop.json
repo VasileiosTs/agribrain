@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "agri": {
+      "command": "npx",
+      "args": ["agribrain"],
+      "env": { "AGRIBRAIN_CONTACT": "your-email@example.com" }
+    }
+  }
+}

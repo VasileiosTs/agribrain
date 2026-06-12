@@ -1,0 +1,125 @@
+{
+  "$comment": "agribrain pest & crop phenology models. EVERY entry needs: literature source(s), Bill's review stamp (reviewed_by + date), and region of validity. Temperatures in °C. This file is the moat of the repo — quality over quantity. One fully worked example below (VALUES MUST BE VERIFIED BY BILL BEFORE SHIPPING); skeletons after it for Bill to fill.",
+  "schema_version": "0.1",
+  "models": [
+    {
+      "id": "bactrocera_oleae",
+      "common_name": { "en": "Olive fruit fly", "el": "Δάκος της ελιάς" },
+      "type": "pest",
+      "host_crops": ["olive"],
+      "method": "gdd_single_sine_or_simple_average",
+      "base_temp_c": 0.0,
+      "upper_threshold_c": 0.0,
+      "biofix": {
+        "type": "calendar_or_trap",
+        "default_calendar_start": "TO_VERIFY (e.g. Jan 1 or first spring trap catch)",
+        "note": "Regional approximation when no trap data; outputs must be labeled 'estimated'"
+      },
+      "thresholds_gdd": [
+        { "event": "first_generation_flight", "gdd": 0, "advice_hint": "deploy monitoring traps" },
+        { "event": "second_generation", "gdd": 0, "advice_hint": "bait sprays window opens" },
+        { "event": "third_generation", "gdd": 0, "advice_hint": "peak fruit infestation risk" }
+      ],
+      "region_validity": ["GR", "Mediterranean"],
+      "sources": ["TO_FILL: published GDD study citation(s)"],
+      "reviewed_by": null,
+      "reviewed_date": null,
+      "status": "DRAFT — DO NOT SHIP UNREVIEWED"
+    },
+    {
+      "id": "lobesia_botrana",
+      "common_name": { "en": "European grapevine moth", "el": "Ευδεμίδα" },
+      "type": "pest",
+      "host_crops": ["grape"],
+      "method": "gdd",
+      "base_temp_c": null,
+      "upper_threshold_c": null,
+      "biofix": { "type": "first_sustained_trap_catch_or_calendar", "default_calendar_start": null },
+      "thresholds_gdd": [],
+      "region_validity": ["GR", "Mediterranean"],
+      "sources": [],
+      "reviewed_by": null,
+      "reviewed_date": null,
+      "status": "SKELETON"
+    },
+    {
+      "id": "ceratitis_capitata",
+      "common_name": { "en": "Mediterranean fruit fly", "el": "Μύγα της Μεσογείου" },
+      "type": "pest",
+      "host_crops": ["citrus", "peach", "fig", "apricot"],
+      "method": "gdd",
+      "base_temp_c": null,
+      "upper_threshold_c": null,
+      "biofix": { "type": null, "default_calendar_start": null },
+      "thresholds_gdd": [],
+      "region_validity": ["GR", "Mediterranean"],
+      "sources": [],
+      "reviewed_by": null,
+      "reviewed_date": null,
+      "status": "SKELETON"
+    },
+    {
+      "id": "cydia_pomonella",
+      "common_name": { "en": "Codling moth", "el": "Καρπόκαψα" },
+      "type": "pest",
+      "host_crops": ["apple", "pear", "walnut"],
+      "method": "gdd",
+      "base_temp_c": null,
+      "upper_threshold_c": null,
+      "biofix": { "type": null, "default_calendar_start": null },
+      "thresholds_gdd": [],
+      "region_validity": ["GR", "EU"],
+      "sources": [],
+      "reviewed_by": null,
+      "reviewed_date": null,
+      "status": "SKELETON"
+    },
+    {
+      "id": "olive_phenology_generic",
+      "common_name": { "en": "Olive crop staging", "el": "Φαινολογία ελιάς" },
+      "type": "crop_phenology",
+      "host_crops": ["olive"],
+      "method": "gdd",
+      "base_temp_c": null,
+      "stages_gdd": [
+        { "stage": "budbreak", "gdd": null },
+        { "stage": "flowering", "gdd": null },
+        { "stage": "fruit_set", "gdd": null },
+        { "stage": "pit_hardening", "gdd": null },
+        { "stage": "veraison_maturity", "gdd": null }
+      ],
+      "region_validity": ["GR", "Mediterranean"],
+      "sources": [],
+      "reviewed_by": null,
+      "reviewed_date": null,
+      "status": "SKELETON"
+    },
+    {
+      "id": "grape_phenology_generic",
+      "type": "crop_phenology",
+      "host_crops": ["grape"],
+      "status": "SKELETON"
+    },
+    {
+      "id": "tomato_phenology_generic",
+      "type": "crop_phenology",
+      "host_crops": ["tomato"],
+      "status": "SKELETON"
+    },
+    {
+      "id": "citrus_phenology_generic",
+      "type": "crop_phenology",
+      "host_crops": ["citrus"],
+      "status": "SKELETON"
+    }
+  ],
+  "spray_window_defaults": {
+    "$comment": "BILL TO DEFINE — these gate get_spray_windows. Values below are placeholders.",
+    "max_wind_kmh": null,
+    "rainfastness_hours_default": null,
+    "min_temp_c": null,
+    "max_temp_c": null,
+    "preferred_time_of_day": null,
+    "notes": "Per-product overrides come later; v1 ships one conservative default set, agronomist-signed."
+  }
+}

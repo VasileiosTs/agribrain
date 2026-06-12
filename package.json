@@ -1,0 +1,12 @@
+{
+  "name": "agribrain-monorepo",
+  "private": true,
+  "version": "0.1.1",
+  "description": "Agronomic decision intelligence for AI assistants — monorepo (core library + MCP server)",
+  "workspaces": ["packages/core", "packages/mcp"],
+  "scripts": {
+    "build": "npm run build -w @agribrain/core && npm run build -w agribrain",
+    "test": "npm run test -w @agribrain/core"
+  },
+  "license": "MIT"
+}

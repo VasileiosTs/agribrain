@@ -1,0 +1,23 @@
+{
+  "name": "agribrain",
+  "version": "0.1.1",
+  "description": "MCP server giving AI assistants agronomic decision intelligence: spray windows, water balance (ET0), pest degree-days, chill hours, weather and soil — free open data, zero API keys.",
+  "type": "module",
+  "bin": { "agribrain": "dist/index.js" },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node -e \"require('fs').chmodSync('dist/index.js', 0o755)\"",
+    "start": "node dist/index.js"
+  },
+  "dependencies": {
+    "@agribrain/core": "0.1.1",
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0",
+    "@types/node": "^22.0.0"
+  },
+  "keywords": ["mcp", "model-context-protocol", "agriculture", "agronomy", "weather", "evapotranspiration", "gdd", "irrigation", "farming"],
+  "license": "MIT"
+}

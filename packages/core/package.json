@@ -1,0 +1,18 @@
+{
+  "name": "@agribrain/core",
+  "version": "0.1.1",
+  "description": "Agronomic calculations and free open-data clients: ET0, GDD, chill hours, spray windows, weather, soil. Zero API keys.",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": ["dist", "data"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "node --test \"dist/test/*.test.js\""
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0",
+    "@types/node": "^22.0.0"
+  },
+  "license": "MIT"
+}
